@@ -1,103 +1,98 @@
-import Image from "next/image";
+import Layout from './components/Layout';
+import Link from 'next/link';
+import { FileText, BarChart2, Bell, ArrowRight } from 'lucide-react';
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <Layout>
+      {/* Hero Section */}
+      <section className="bg-gradient-to-br from-blue-600 to-indigo-700 text-white">
+        <div className="container mx-auto px-6 py-24 md:py-32 text-center">
+          <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mb-4">
+            ระบบรับสมัครนักเรียนออนไลน์
+          </h1>
+          <p className="text-lg md:text-xl text-blue-100 max-w-3xl mx-auto mb-8">
+            ก้าวแรกสู่อนาคตที่สดใส เริ่มต้นเส้นทางการศึกษาของคุณกับเราได้ง่ายๆ ผ่านระบบออนไลน์ที่ทันสมัยและปลอดภัย
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
+            <Link href="/signup">
+              <span className="w-full sm:w-auto inline-block bg-white text-blue-600 font-bold py-3 px-8 rounded-full text-lg hover:bg-blue-50 transition-transform transform hover:scale-105 shadow-lg">
+                สมัครเรียนเลย
+              </span>
+            </Link>
+            <Link href="/login">
+              <span className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-white font-semibold py-3 px-8 rounded-full text-lg hover:bg-white/10 transition-colors">
+                เข้าสู่ระบบ <ArrowRight size={20} />
+              </span>
+            </Link>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="py-20 bg-slate-50">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800">
+              ทำไมต้องเลือกเรา?
+            </h2>
+            <p className="text-gray-600 mt-4 max-w-2xl mx-auto">
+              เราได้ออกแบบระบบที่ใช้งานง่ายและครบวงจรเพื่ออำนวยความสะดวกให้แก่นักเรียนและผู้ปกครองในทุกขั้นตอน
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            {/* Feature 1 */}
+            <div className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-2">
+              <div className="inline-block bg-blue-100 text-blue-600 p-4 rounded-full mb-4">
+                <FileText size={32} />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">สมัครเรียนออนไลน์</h3>
+              <p className="text-gray-600">
+                กรอกใบสมัครและส่งเอกสารผ่านระบบออนไลน์ได้ทุกที่ทุกเวลา
+              </p>
+            </div>
+
+            {/* Feature 2 */}
+            <div className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-2">
+              <div className="inline-block bg-indigo-100 text-indigo-600 p-4 rounded-full mb-4">
+                <BarChart2 size={32} />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">ติดตามสถานะ Real-time</h3>
+              <p className="text-gray-600">
+                ตรวจสอบสถานะการสมัคร, ผลการสอบ, และผลการคัดเลือกได้ทันที
+              </p>
+            </div>
+
+            {/* Feature 3 */}
+            <div className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-2">
+              <div className="inline-block bg-purple-100 text-purple-600 p-4 rounded-full mb-4">
+                <Bell size={32} />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">รับการแจ้งเตือน</h3>
+              <p className="text-gray-600">
+                ไม่พลาดทุกข่าวสารสำคัญ ด้วยระบบแจ้งเตือนประกาศและกำหนดการต่างๆ
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Call to Action Section */}
+      <section className="bg-white">
+        <div className="container mx-auto px-6 py-20">
+          <div className="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl shadow-xl text-white p-12 text-center">
+            <h2 className="text-3xl font-bold mb-4">พร้อมที่จะเริ่มต้นแล้วหรือยัง?</h2>
+            <p className="max-w-xl mx-auto mb-8">
+              เข้าร่วมเป็นส่วนหนึ่งกับเราและสร้างอนาคตทางการศึกษาของคุณได้แล้ววันนี้
+            </p>
+            <Link href="/signup">
+              <span className="inline-block bg-white text-blue-600 font-bold py-3 px-10 rounded-full text-lg hover:bg-blue-50 transition-transform transform hover:scale-105 shadow-lg">
+                สร้างบัญชีผู้ใช้
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </Layout>
   );
 }
